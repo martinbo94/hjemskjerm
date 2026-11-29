@@ -1,0 +1,81 @@
+{
+  "location": {
+    "name": "Oslo",
+    "lat": 59.9139,
+    "lon": 10.7522
+  },
+  "days_ahead": 42,
+  "people": [
+    {
+      "id": "anna",
+      "name": "Anna",
+      "match": "Anna",
+      "color": "#2E8F86"
+    },
+    {
+      "id": "ola",
+      "name": "Ola",
+      "match": "Ola",
+      "color": "#B5527F"
+    }
+  ],
+  "calendars": [
+    {
+      "id": "familie",
+      "name": "Felles",
+      "color": "#3D74C9",
+      "url": "https://api.familywall.com/ical/... (FamilyWall: your family → Calendar sharing link)",
+      "split_by_attendee": true
+    },
+    {
+      "id": "google-anna",
+      "name": "Anna (Google)",
+      "person": "anna",
+      "url": "https://calendar.google.com/calendar/ical/.../private-.../basic.ics (Google: Settings → the calendar → Secret address in iCal format)"
+    },
+    {
+      "id": "jobb",
+      "name": "Anna jobb",
+      "color": "#6B7A8F",
+      "role": "work",
+      "busy_only": true,
+      "busy_title": "Jobb",
+      "url": "https://calendar.google.com/calendar/ical/.../private-.../basic.ics (work account: Settings → the calendar → Secret address in iCal format)"
+    },
+    {
+      "id": "trening",
+      "name": "Trening",
+      "color": "#C25E26",
+      "role": "training",
+      "person": "anna",
+      "url": "https://connect.garmin.com/modern/calendar/export/... (Garmin Connect on the web: Calendar → ⋮ → Publish calendar)"
+    }
+  ],
+  "sats": {
+    "club_id": "<clubIds value from the address on sats.no/booke>",
+    "club_name": "My club"
+  },
+  "garmin": {
+    "person": "anna",
+    "tokenstore": "~/.garminconnect-hjemskjerm"
+  },
+  "transit": {
+    "name": "My stop",
+    "direction": "mot sentrum",
+    "stop_place": "NSR:StopPlace:<id>",
+    "quays": [
+      "NSR:Quay:<id>"
+    ],
+    "exclude_lines": [],
+    "highlight": [],
+    "quay_names": {
+      "NSR:Quay:<id>": "Mot sentrum"
+    },
+    "client_name": "yourname-hjemskjerm"
+  },
+  "photos": {
+    "album_url": "https://www.icloud.com/sharedalbum/#… (shared album in Photos with Public Website on)",
+    "after_minutes": 5,
+    "seconds": 30
+  }
+}

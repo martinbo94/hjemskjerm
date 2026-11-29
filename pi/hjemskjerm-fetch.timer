@@ -1,0 +1,10 @@
+[Unit]
+Description=Hjemskjerm: run the fetcher every 5 minutes (each source has its own longer interval)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

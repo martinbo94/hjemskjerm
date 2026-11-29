@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hjem">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Hjem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <!-- Home -->
+  <main class="view home" id="home">
+    <header class="now">
+      <div class="when">
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date"></div>
+      </div>
+      <button class="weather-now tap" id="weather-now" data-open="weather" aria-label="Åpne været"></button>
+    </header>
+
+    <section class="card cal tap-area" id="cal-card">
+      <div class="card-head">
+        <h2>I dag</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="today" id="today"></div>
+      <div class="week-head">
+        <span class="label" id="strip-title">Uka</span>
+        <div class="pager small">
+          <button class="tap" id="strip-prev" aria-label="Forrige uke">‹</button>
+          <button class="tap" id="strip-next" aria-label="Neste uke">›</button>
+        </div>
+      </div>
+      <button class="week-strip tap" id="week-strip" data-open="week" aria-label="Åpne uka"></button>
+    </section>
+
+    <aside class="side">
+      <button class="card transit-card tap" id="transit-card" data-open="bus" aria-label="Alle bussavganger" hidden></button>
+      <button class="card sats-card tap" id="sats-card" data-open="sats" aria-label="Åpne SATS-timer"></button>
+      <section class="card train-card" id="train-card" hidden></section>
+    </aside>
+
+    <footer class="status" id="status"></footer>
+  </main>
+
+  <!-- Sub views slide in over home -->
+  <section class="view sheet" id="view-sats" aria-hidden="true">
+    <div class="sheet-head">
+      <button class="back tap" data-back aria-label="Tilbake">‹ Hjem</button>
+      <h1 id="sats-title">SATS</h1>
+      <span class="sheet-note" id="sats-note"></span>
+    </div>
+    <div class="tabs" id="sats-days"></div>
+    <div class="chips" id="sats-cats"></div>
+    <div class="sats-list" id="sats-list"></div>
+  </section>
+
+  <section class="view sheet" id="view-week" aria-hidden="true">
+    <div class="sheet-head">
+      <button class="back tap" data-back aria-label="Tilbake">‹ Hjem</button>
+      <h1 id="week-title">Uka</h1>
+      <div class="pager">
+        <button class="tap" id="week-prev" aria-label="Forrige uke">‹</button>
+        <button class="tap" id="week-next" aria-label="Neste uke">›</button>
+      </div>
+    </div>
+    <div class="week-grid" id="week-grid"></div>
+  </section>
+
+  <section class="view sheet" id="view-weather" aria-hidden="true">
+    <div class="sheet-head">
+      <button class="back tap" data-back aria-label="Tilbake">‹ Hjem</button>
+      <h1 id="weather-title">Været</h1>
+      <span class="sheet-note">Data fra MET Norway / yr</span>
+    </div>
+    <div class="hourly" id="hourly"></div>
+    <div class="daily" id="daily"></div>
+  </section>
+
+  <section class="view sheet" id="view-bus" aria-hidden="true">
+    <div class="sheet-head">
+      <button class="back tap" data-back aria-label="Tilbake">‹ Hjem</button>
+      <h1 id="bus-title">Buss</h1>
+      <span class="sheet-note">Sanntid fra Entur</span>
+    </div>
+    <div class="bus-list" id="bus-list"></div>
+  </section>
+</div>
+<!-- Screensaver: photos from the shared album after a while untouched (never at night). -->
+<div class="saver" id="saver" hidden>
+  <img class="ph" id="ph-a" alt=""><img class="ph" id="ph-b" alt="">
+  <div class="saver-info"><span class="saver-clock" id="saver-clock"></span><span class="saver-date" id="saver-date"></span></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

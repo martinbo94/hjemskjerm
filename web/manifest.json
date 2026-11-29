@@ -1,0 +1,10 @@
+{
+  "name": "Hjem",
+  "short_name": "Hjem",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#EEF1F1",
+  "theme_color": "#2E6E72",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}

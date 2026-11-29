@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Secret calendar links live here, never in git.
+config.local.json
+web/data/
+*.ics
+# Your own Pi: host, extra deploy steps and nginx files (see README).
+deploy.local.env
+deploy.local.sh
+pi/local/

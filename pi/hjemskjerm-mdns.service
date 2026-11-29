@@ -1,0 +1,14 @@
+[Unit]
+Description=Hjemskjerm: announce hjemskjerm.local on the LAN (mDNS alias for this Pi)
+After=avahi-daemon.service network-online.target
+Wants=network-online.target
+Requires=avahi-daemon.service
+
+[Service]
+# The Pi's first LAN address, looked up at start, so a new DHCP lease only needs a restart.
+ExecStart=/bin/sh -c 'exec /usr/bin/avahi-publish -a -R hjemskjerm.local "$(hostname -I | cut -d" " -f1)"'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Hjemskjerm: fetch calendars, weather and SATS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/python -m fetcher --config config.local.json
+# Low priority, so anything else on the Pi always wins on CPU.
+Nice=10
+IOSchedulingClass=idle
